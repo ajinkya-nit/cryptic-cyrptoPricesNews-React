@@ -1,71 +1,152 @@
-# Cryptic: Crypto Prices & News
+<div align="center">
 
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/ajinkya-nit/cryptic-cyrptoPricesNews-React)
+# ₿ Cryptic
+### Cryptocurrency Prices & News Dashboard
+
+Explore cryptocurrency market data, compare coin performance, visualize historical prices, and stay informed with crypto news — all in one responsive React application.
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-RTK_Query-764ABC?logo=redux&logoColor=white)](https://redux-toolkit.js.org/)
+[![Ant Design](https://img.shields.io/badge/UI-Ant_Design-0170FE?logo=antdesign&logoColor=white)](https://ant.design/)
+[![Chart.js](https://img.shields.io/badge/Charts-Chart.js-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+
+</div>
+
+---
 
 ## Overview
 
-Cryptic is a dynamic and responsive web application built with React that provides real-time information about the cryptocurrency market. It allows users to track prices, view detailed statistics, analyze historical data through interactive charts, and stay updated with the latest crypto news. The application leverages the CoinRanking and NewsData.io APIs to fetch live data.
+**Cryptic** is a React-based dashboard that brings cryptocurrency market information and crypto-related news into a single interface. It uses the **CoinRanking API** for market data and historical coin information, and **NewsData.io** for news articles.
 
 ## Features
 
--   **Global Market Overview:** A dashboard displaying global crypto statistics, including total market cap, trading volume, and the number of active cryptocurrencies and exchanges.
--   **Top Cryptocurrencies:** A comprehensive, searchable list of cryptocurrencies, showing their rank, price, market cap, and daily change.
--   **Detailed Coin View:** In-depth pages for each cryptocurrency, featuring:
-    -   Live price and ranking.
-    -   Interactive price history charts with selectable time periods (e.g., 3h, 24h, 7d, 1y).
-    -   Key value statistics (market cap, 24h volume, all-time high).
-    -   Detailed descriptions and links to official websites, social media, and explorers.
--   **Latest News:** A dedicated section for crypto-related news articles, with the ability to filter news by a specific cryptocurrency.
--   **Responsive Design:** A clean, mobile-friendly interface built with Ant Design that ensures a seamless experience on all devices.
+- **Market overview** — View global cryptocurrency statistics, including market capitalization, 24-hour volume, exchanges, and markets.
+- **Cryptocurrency explorer** — Browse and search a list of coins with their rank, current price, market cap, and daily change.
+- **Coin details** — Explore individual cryptocurrencies, their market statistics, supply information, descriptions, and useful external links.
+- **Historical price charts** — Visualize coin price history with selectable time ranges using Chart.js.
+- **Crypto news** — Read crypto-related articles with source information, publication time, and links to the original stories.
+- **Responsive interface** — Navigate the dashboard across desktop and mobile layouts with Ant Design components.
 
 ## Tech Stack
 
--   **Framework:** React (with Vite)
--   **State Management:** Redux Toolkit & RTK Query
--   **UI Library:** Ant Design
--   **Routing:** React Router
--   **Charting:** Chart.js, react-chartjs-2
--   **Data Formatting:** Millify, Moment.js, HTML React Parser
--   **APIs:**
-    -   [CoinRanking API](https://rapidapi.com/Coinranking/api/coinranking1) for all cryptocurrency data.
-    -   [NewsData.io API](https://newsdata.io/) for news articles.
+| Area | Technology |
+|---|---|
+| Frontend | React 19, Vite |
+| State management & data fetching | Redux Toolkit, RTK Query |
+| UI | Ant Design |
+| Charts | Chart.js, react-chartjs-2 |
+| Routing | React Router |
+| APIs | CoinRanking (RapidAPI), NewsData.io |
+| Utilities | Axios, Moment.js, Millify, HTML React Parser |
 
-## Local Setup and Installation
+## Application Flow
 
-To run this project locally, follow these steps:
+```mermaid
+flowchart TD
+    A[React Application] --> B[Redux Store]
+    B --> C[RTK Query - CoinRanking]
+    B --> D[RTK Query - NewsData.io]
+    C --> E[Market Overview & Coin Data]
+    C --> F[Coin History]
+    D --> G[Crypto News]
+    E --> H[Dashboard & Coin Explorer]
+    F --> I[Chart.js Visualizations]
+    G --> J[News Feed]
+```
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/ajinkya-nit/cryptic-cyrptopricesnews-react.git
-    cd cryptic-cyrptopricesnews-react
-    ```
+## Getting Started
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+### Prerequisites
 
-3.  **Set up environment variables:**
-    Create a `.env` file in the root of the project and add your API keys.
+- Node.js (LTS recommended)
+- npm
+- API keys for [CoinRanking via RapidAPI](https://rapidapi.com/) and [NewsData.io](https://newsdata.io/)
 
-    ```env
-    VITE_CRYPTO_API_KEY=your_coinranking_api_key
-    VITE_CRYPTO_NEWS_API_KEY=your_newsdata_api_key
-    ```
-    -   You can obtain a CoinRanking API key from [RapidAPI](https://rapidapi.com/Coinranking/api/coinranking1).
-    -   You can obtain a NewsData.io API key from their [official website](https://newsdata.io/).
+### Installation
 
-4.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    The application will be available at `http://localhost:5173` (or another port if 5173 is in use).
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ajinkya-nit/cryptic-cyrptoPricesNews-React.git
+   cd cryptic-cyrptoPricesNews-React
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file in the project root:
+
+   ```env
+   VITE_CRYPTO_API_KEY=your_coinranking_rapidapi_key
+   VITE_CRYPTO_NEWS_API_KEY=your_newsdata_api_key
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL printed by Vite (usually `http://localhost:5173`).
 
 ## Available Scripts
 
-In the project directory, you can run the following commands:
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
--   `npm run dev`: Runs the app in development mode.
--   `npm run build`: Builds the app for production to the `dist` folder.
--   `npm run lint`: Lints the code using ESLint.
--   `npm run preview`: Serves the production build locally to preview your changes.
+## Main Routes
+
+| Route | Description |
+|---|---|
+| `/` | Market overview, trending cryptocurrencies, and news preview |
+| `/cryptocurrencies` | Search and browse cryptocurrencies |
+| `/crypto/:coinId` | Individual coin statistics and historical price chart |
+| `/news` | Crypto news feed |
+| `/exchanges` | Placeholder page for a future exchanges feature |
+
+## Project Structure
+
+```text
+src/
+├── app/                 # Redux store configuration
+├── components/          # Pages and reusable UI components
+├── services/            # CoinRanking and NewsData.io RTK Query APIs
+├── images/              # Application images and icons
+├── App.jsx              # Application routes and layout
+├── App.css              # Application styling
+└── main.jsx             # React entry point
+```
+
+## API Integrations
+
+- **CoinRanking API:** Retrieves global statistics, coin listings, individual coin details, and historical price data.
+- **NewsData.io API:** Retrieves cryptocurrency-related news articles displayed in the news feed.
+
+API requests are defined as RTK Query endpoints, allowing the UI to consume data through generated React hooks.
+
+## Security Note
+
+Do not commit API keys or other secrets. Keep local credentials in `.env`, add `.env` to `.gitignore`, and use placeholder values in any example environment file. **Vite variables prefixed with `VITE_` are included in the client-side bundle and can be viewed by users**; for production use, move authenticated API requests behind a backend proxy and rotate any key that has already been exposed in a public repository.
+
+## Future Improvements
+
+- Implement exchange listings and exchange-specific details.
+- Make the news category selector filter the returned articles.
+- Add pagination and more advanced coin filters.
+- Add a backend proxy to keep third-party API credentials out of the browser bundle.
+
+---
+
+<div align="center">
+
+**Cryptic** · Built with React, Redux Toolkit, and public cryptocurrency APIs.
+
+</div>
